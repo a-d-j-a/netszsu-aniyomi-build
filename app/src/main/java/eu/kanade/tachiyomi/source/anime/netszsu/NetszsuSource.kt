@@ -295,7 +295,7 @@ class NetszsuSource : AnimeHttpSource() {
                 val st = stats?.get(site.str("url") ?: "")?.jsonObject
                 st?.get("avg")?.jsonPrimitive?.content?.toDoubleOrNull() ?: Double.MAX_VALUE
             },
-        ).take(14)
+        ).take(10)
         val sitesPayload = JsonArray(orderedSites.map { site ->
             buildJsonObject {
                 put("name", site.str("name") ?: "")
@@ -309,7 +309,8 @@ class NetszsuSource : AnimeHttpSource() {
                 put("sites", sitesPayload)
                 put("fast", true)
                 put("episodes", false)
-                put("limit", 14)
+                put("limit", 10)
+                put("early", true)
             },
         )
         val jobId = jobObj["job"]?.jsonPrimitive?.contentOrNull

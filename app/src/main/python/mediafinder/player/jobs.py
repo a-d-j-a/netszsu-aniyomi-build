@@ -586,6 +586,48 @@ async def batch_search(
         async with semaphore:
             return await one(site)
 
+    if payload.get("early"):
+        # Native clients (AniYomi) want the first verified direct
+        # stream NOW, not the slowest of 14 sites: collect entries as
+        # they land and stop shortly after the first direct-media
+        # best appears (small grace window for near-simultaneous
+        # alternatives to join the pool).
+        direct_kinds = {"mp4", "m3u8", "mpd", "webm", "audio"}
+
+        def _has_direct(entry: dict[str, Any]) -> bool:
+            best = entry.get("best") or {}
+            return bool(best.get("url")) and best.get("kind") in direct_kinds
+
+        tasks = [asyncio.create_task(guarded(s)) for s in sites]
+        pending: set[asyncio.Task] = set(tasks)
+        first_direct_at: float | None = None
+        try:
+            while pending:
+                timeout = 30.0
+                if first_direct_at is not None:
+                    timeout = max(0.5, 5.0 - (time.monotonic() - first_direct_at))
+                done, pending = await asyncio.wait(
+                    pending, timeout=timeout, return_when=asyncio.FIRST_COMPLETED
+                )
+                for task in done:
+                    try:
+                        entry = task.result()
+                    except Exception:
+                        continue
+                    if isinstance(entry, dict):
+                        results.append(entry)
+                        if first_direct_at is None and _has_direct(entry):
+                            first_direct_at = time.monotonic()
+                            log(f"early-exit: direct stream found ({entry.get('name')}), wrapping up")
+                if first_direct_at is not None and time.monotonic() - first_direct_at >= 5.0:
+                    break
+        finally:
+            for task in pending:
+                task.cancel()
+            if pending:
+                await asyncio.gather(*pending, return_exceptions=True)
+        return {"query": query, "sites": results}
+
     entries = await asyncio.gather(*(guarded(site) for site in sites))
     for entry in entries:
         if isinstance(entry, dict):

@@ -926,6 +926,7 @@ class PlayerHandler(BaseHTTPRequestHandler):
                     "prefer": data.get("prefer"),
                     "format": data.get("format"),
                     "concurrency": int(data.get("concurrency", 3)),
+                    "early": bool(data.get("early", False)),
                     "no_cache": bool(data.get("no_cache", False)),
                     "audio_lang": str(data.get("audio_lang") or ""),
                     "max_seconds": data.get("max_seconds"),
