@@ -517,6 +517,11 @@ def _save_site_stats(data: dict[str, Any]) -> None:
 
 class PlayerHandler(BaseHTTPRequestHandler):
     server_version = "mediafinder-player/1.0"
+    # HTTP/1.1 keep-alive: every response path sets Content-Length.
+    # HTTP/1.0 close-per-request made OkHttp pooled-connection reuse
+    # fail with "unexpected end of stream" (constant resets, worse
+    # under load on the embedded Chaquopy runtime).
+    protocol_version = "HTTP/1.1"
 
     @property
     def library(self) -> MediaLibrary:
@@ -1456,6 +1461,9 @@ def _warm_urls(stats: dict, mode: str | None = None, per_mode: int = 3) -> list[
 class PlayerServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
+    # Default listen backlog (5) overflows under poll bursts on the
+    # embedded runtime, resetting connections; 128 absorbs them.
+    request_queue_size = 128
 
     def __init__(self, address: tuple[str, int], library: MediaLibrary) -> None:
         self.library = library
