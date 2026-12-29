@@ -1,0 +1,130 @@
+{
+  "https://anikoto.cz": {
+    "ok": 0,
+    "fail": 2,
+    "last": 0
+  },
+  "https://reanime.cz/home": {
+    "ok": 2,
+    "fail": 1,
+    "last": 1796828851717.5403
+  },
+  "https://kaa.lt/": {
+    "ok": 38,
+    "fail": 1,
+    "last": 1797141437205.263,
+    "avg": 86.6
+  },
+  "https://www.miruro.cx/": {
+    "ok": 16,
+    "fail": 1,
+    "last": 1796827955224.9038,
+    "avg": 38.0
+  },
+  "https://anizone.to/": {
+    "ok": 19,
+    "fail": 4,
+    "last": 1797575743588.8442,
+    "avg": 25.5
+  },
+  "https://dacify.net/": {
+    "ok": 83,
+    "fail": 37,
+    "last": 1797592443710.0654,
+    "avg": 18.6
+  },
+  "https://www.lookmovie2.to/": {
+    "ok": 0,
+    "fail": 2,
+    "last": 0
+  },
+  "https://flixer.gd/": {
+    "ok": 0,
+    "fail": 2,
+    "last": 0
+  },
+  "https://cinebytv.com/": {
+    "ok": 0,
+    "fail": 1,
+    "last": 0
+  },
+  "https://hydrahd.gd/": {
+    "ok": 0,
+    "fail": 2,
+    "last": 0
+  },
+  "https://anipm.pk/": {
+    "ok": 19,
+    "fail": 5,
+    "last": 1797178041526.382,
+    "avg": 72.1
+  },
+  "https://hokejatv.com": {
+    "ok": 0,
+    "fail": 1,
+    "last": 0
+  },
+  "https://www.movy.sx/": {
+    "ok": 0,
+    "fail": 2,
+    "last": 1796872632777.5889
+  },
+  "https://www.rivestream.app/": {
+    "ok": 0,
+    "fail": 1,
+    "last": 0
+  },
+  "https://wmovies.nl/": {
+    "ok": 0,
+    "fail": 1,
+    "last": 0
+  },
+  "https://ramoflix.org/": {
+    "ok": 7,
+    "fail": 6,
+    "last": 1797421928658.8867,
+    "avg": 70.8
+  },
+  "https://anilight.live/": {
+    "ok": 71,
+    "fail": 1,
+    "last": 1797588426589.3313,
+    "avg": 16.8
+  },
+  "https://doraby.com": {
+    "ok": 0,
+    "fail": 3,
+    "last": 0
+  },
+  "https://ww1.goojara.to/": {
+    "ok": 0,
+    "fail": 1,
+    "last": 0
+  },
+  "https://7movies.ws/": {
+    "ok": 0,
+    "fail": 2,
+    "last": 0
+  },
+  "https://aether.ist/": {
+    "ok": 0,
+    "fail": 1,
+    "last": 0
+  },
+  "https://moviebite.org/": {
+    "ok": 0,
+    "fail": 2,
+    "last": 0
+  },
+  "https://primeshows.org/": {
+    "ok": 0,
+    "fail": 2,
+    "last": 0
+  },
+  "https://cno.to/": {
+    "ok": 1,
+    "fail": 0,
+    "last": 1797499697211.026,
+    "avg": 129.8
+  }
+}

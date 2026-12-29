@@ -485,7 +485,16 @@ def _merge_query(url: str, extra_query: str) -> str:
 
 
 def _site_stats_path() -> Path:
-    return Path.home() / ".cache" / "mediafinder" / "site_stats.json"
+    path = Path.home() / ".cache" / "mediafinder" / "site_stats.json"
+    try:
+        if not path.is_file():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            seed = Path(__file__).resolve().parent.parent / "assets" / "site_stats.json"
+            if seed.is_file():
+                path.write_bytes(seed.read_bytes())
+    except Exception:
+        pass
+    return path
 
 
 def _load_site_stats() -> dict[str, Any]:

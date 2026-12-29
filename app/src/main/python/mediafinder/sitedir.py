@@ -109,6 +109,19 @@ async def fetch_directory(
 ANIME_SECTIONS = ["sec-anime", "sec-donghua"]
 
 
+def _seed_from_assets(target: Path, name: str) -> None:
+    """First run on a fresh install (embedded APK): the cache store is
+    empty, so seed it from the bundled assets copy when present."""
+    try:
+        if target.is_file():
+            return
+        seed = Path(__file__).resolve().parent / "assets" / name
+        if seed.is_file():
+            target.write_bytes(seed.read_bytes())
+    except Exception:
+        pass
+
+
 def store_path(mode: str = "anime") -> Path:
     """Per-mode site store: anime sites and live-action sites are
     different directories serving different catalogues, so they are
@@ -116,7 +129,9 @@ def store_path(mode: str = "anime") -> Path:
     path = Path.home() / ".cache" / "mediafinder"
     path.mkdir(parents=True, exist_ok=True)
     name = "sites-live.json" if str(mode).lower() == "live" else "sites.json"
-    return path / name
+    target = path / name
+    _seed_from_assets(target, name)
+    return target
 
 
 def load_sites(mode: str = "anime") -> list[dict[str, Any]]:

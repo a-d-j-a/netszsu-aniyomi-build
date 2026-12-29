@@ -1,0 +1,160 @@
+{
+  "sites": [
+    {
+      "name": "Re:Anime",
+      "url": "https://reanime.cz/home",
+      "host": "reanime.cz",
+      "category": "anime"
+    },
+    {
+      "name": "KotoPlay",
+      "url": "https://kotoplay.to/",
+      "host": "kotoplay.to",
+      "category": "anime"
+    },
+    {
+      "name": "Miruro",
+      "url": "https://www.miruro.cx/",
+      "host": "www.miruro.cx",
+      "category": "anime"
+    },
+    {
+      "name": "Gotaku",
+      "url": "https://gotaku.to/",
+      "host": "gotaku.to",
+      "category": "anime"
+    },
+    {
+      "name": "ani.pm",
+      "url": "https://anipm.pk/",
+      "host": "anipm.pk",
+      "category": "anime"
+    },
+    {
+      "name": "animepahe",
+      "url": "https://animepahe.pw/",
+      "host": "animepahe.pw",
+      "category": "anime"
+    },
+    {
+      "name": "AniZone",
+      "url": "https://anizone.to/",
+      "host": "anizone.to",
+      "category": "anime"
+    },
+    {
+      "name": "Crunchyroll",
+      "url": "https://www.crunchyroll.com/",
+      "host": "www.crunchyroll.com",
+      "category": "anime"
+    },
+    {
+      "name": "MKissa",
+      "url": "https://mkissa.to/anime",
+      "host": "mkissa.to",
+      "category": "anime"
+    },
+    {
+      "name": "KickAssAnime",
+      "url": "https://kaa.lt/",
+      "host": "kaa.lt",
+      "category": "anime"
+    },
+    {
+      "name": "AniSnatch",
+      "url": "https://anisnatch.to/home",
+      "host": "anisnatch.to",
+      "category": "anime"
+    },
+    {
+      "name": "Anime Nexus",
+      "url": "https://anime.nexus/",
+      "host": "anime.nexus",
+      "category": "anime"
+    },
+    {
+      "name": "Bilibili",
+      "url": "https://www.bilibili.tv/en/anime",
+      "host": "www.bilibili.tv",
+      "category": "anime"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://youtube.com/",
+      "host": "youtube.com",
+      "category": "anime"
+    },
+    {
+      "name": "AnimeX",
+      "url": "https://animex.one/home",
+      "host": "animex.one",
+      "category": "anime"
+    },
+    {
+      "name": "anv",
+      "url": "https://anv.to/",
+      "host": "anv.to",
+      "category": "anime"
+    },
+    {
+      "name": "AniLight",
+      "url": "https://anilight.live/",
+      "host": "anilight.live",
+      "category": "anime"
+    },
+    {
+      "name": "AnimeOnsen",
+      "url": "https://www.animeonsen.xyz/",
+      "host": "www.animeonsen.xyz",
+      "category": "anime"
+    },
+    {
+      "name": "Anify",
+      "url": "https://anify.to/",
+      "host": "anify.to",
+      "category": "anime"
+    },
+    {
+      "name": "AnimeStream",
+      "url": "https://anime.uniquestream.net/",
+      "host": "anime.uniquestream.net",
+      "category": "anime"
+    },
+    {
+      "name": "AnimeKhor",
+      "url": "https://animekhor.org/",
+      "host": "animekhor.org",
+      "category": "anime"
+    },
+    {
+      "name": "AnimeXin",
+      "url": "https://animexin.dev/",
+      "host": "animexin.dev",
+      "category": "anime"
+    },
+    {
+      "name": "LManime",
+      "url": "https://lmanime.com/",
+      "host": "lmanime.com",
+      "category": "anime"
+    },
+    {
+      "name": "DonghuaStream",
+      "url": "https://donghuastream.org/",
+      "host": "donghuastream.org",
+      "category": "anime"
+    },
+    {
+      "name": "Anime Cube",
+      "url": "https://animecube.live/",
+      "host": "animecube.live",
+      "category": "anime"
+    },
+    {
+      "name": "DonghuaNation",
+      "url": "https://donghuanation.com/",
+      "host": "donghuanation.com",
+      "category": "anime"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 """Provider-pack applicator for the embedded build.
 
 Same pack format and validation rules as the Termux apply_pack.py
-(hash manifest + Python syntax checks, timestamped backups, swap),
-but targeting the in-app locations: the Chaquopy Python package
-directory for .py files and the extracted Node project for vm/*.js.
+(hash manifest + Python syntax checks, timestamped backups, swap,
+learned-state merge), but targeting the in-app locations: the
+Chaquopy Python package directory for .py files and the extracted
+Node project for vm/*.js.
 Called from Java via Chaquopy; returns "ok v<version>" or "error: ...".
 """
 
@@ -20,9 +21,13 @@ import zipfile
 
 API_FILES = [
     "api_first.py", "apilearn.py", "embeds.py", "embed.py", "pipeline.py",
-    "resolve.py", "classify.py", "vmengine.py",
+    "resolve.py", "classify.py", "vmengine.py", "http.py", "sitedir.py",
     "vm/vmbrowser.js", "vm/vmdom.js", "vm/vmnet.js", "vm/streamfind.js",
     "vm/vmextract.js",
+]
+LEARNED_FILES = [
+    "api_learned.json", "grammars.json",
+    "sites.json", "sites-live.json", "site_stats.json",
 ]
 
 
@@ -47,6 +52,73 @@ def apply_pack_zip(zip_path: str, pkg_dir_hint: str, node_dir: str,
         return f"error: {type(e).__name__}: {e}"
 
 
+def _merge_sites(current: dict, incoming: dict) -> dict:
+    def _list(d):
+        v = d.get("sites") if isinstance(d, dict) else d
+        return v if isinstance(v, list) else []
+    merged: dict[str, dict] = {}
+    for item in _list(incoming) + _list(current):
+        if isinstance(item, dict) and item.get("url"):
+            merged.setdefault(str(item["url"]), item)
+    return {"sites": sorted(merged.values(), key=lambda s: str(s.get("url") or ""))}
+
+
+def _merge_learned(pack: pathlib.Path, manifest: dict, backup: pathlib.Path) -> str:
+    learned_hashes = manifest.get("learned") or {}
+    cache_dir = pathlib.Path.home() / ".cache" / "mediafinder"
+    notes = []
+    for lname in LEARNED_FILES:
+        lsrc = pack / "learned" / lname
+        if not lsrc.is_file():
+            continue
+        if lname in learned_hashes and _sha(lsrc) != learned_hashes[lname]:
+            return f"error: learned hash mismatch: {lname}"
+        try:
+            incoming = json.loads(lsrc.read_text())
+        except Exception:
+            continue
+        if not isinstance(incoming, dict):
+            continue
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        dst = cache_dir / lname
+        current = {}
+        if dst.is_file():
+            try:
+                shutil.copy2(dst, backup / "learned" / lname)
+            except Exception:
+                pass
+            try:
+                current = json.loads(dst.read_text())
+            except Exception:
+                current = {}
+        if not isinstance(current, dict):
+            current = {}
+        if lname in ("sites.json", "sites-live.json"):
+            merged = _merge_sites(current, incoming)
+            notes.append(f"{lname}: {len(merged['sites'])} sites")
+        else:
+            added = updated = 0
+            for host, entry in incoming.items():
+                if not isinstance(entry, dict):
+                    continue
+                cur = current.get(host)
+                if cur is None:
+                    current[host] = entry
+                    added += 1
+                else:
+                    def _key(e):
+                        return (int(e.get("ok") or 0), -int(e.get("fails") or 0), float(e.get("learned_at") or e.get("last") or 0))
+                    if _key(entry) > _key(cur):
+                        current[host] = entry
+                        updated += 1
+            merged = current
+            notes.append(f"{lname}: +{added} hosts, {updated} updated, {len(current)} total")
+        tmp = dst.with_suffix(dst.suffix + ".tmp")
+        tmp.write_text(json.dumps(merged, indent=1))
+        tmp.replace(dst)
+    return "; ".join(notes)
+
+
 def _apply(zip_path: str, pkg_dir_hint: str, node_dir: str, version_file: str) -> str:
     zp = pathlib.Path(zip_path)
     if not zp.is_file():
@@ -69,9 +141,11 @@ def _apply(zip_path: str, pkg_dir_hint: str, node_dir: str, version_file: str) -
         if manifest.get("format") != "netszsu-api-pack":
             return "error: bad pack format"
         files = manifest.get("files") or {}
+        # Manifest is the source of truth (Termux apply_pack parity).
+        install_files = [n for n in files.keys() if (pack / "files" / n).is_file()] or API_FILES
 
         # 1) validate presence + hashes + Python syntax for every file
-        for name in API_FILES:
+        for name in install_files:
             src = pack / "files" / name
             if not src.is_file():
                 return f"error: missing files/{name}"
@@ -87,7 +161,7 @@ def _apply(zip_path: str, pkg_dir_hint: str, node_dir: str, version_file: str) -
         stamp = time.strftime("%Y%m%d-%H%M%S")
         backup = pkg_dir.parent / ".pack-backups" / stamp
         backup.mkdir(parents=True, exist_ok=True)
-        for name in API_FILES:
+        for name in install_files:
             if name.startswith("vm/"):
                 if node_root is None:
                     continue
@@ -104,7 +178,7 @@ def _apply(zip_path: str, pkg_dir_hint: str, node_dir: str, version_file: str) -
         # 3) swap in (with rollback on any failure)
         swapped: list[tuple[pathlib.Path, pathlib.Path]] = []
         try:
-            for name in API_FILES:
+            for name in install_files:
                 src = pack / "files" / name
                 if name.startswith("vm/"):
                     if node_root is None:
@@ -125,12 +199,17 @@ def _apply(zip_path: str, pkg_dir_hint: str, node_dir: str, version_file: str) -
                     shutil.copy2(old, dst)
             return f"error: swap failed: {e}"
 
+        # 3b) learned-site data merge (same rules as Termux packs)
+        learned_note = _merge_learned(pack, manifest, backup)
+        if learned_note.startswith("error:"):
+            return learned_note
+
         version = manifest.get("version")
         if version_file:
             try:
                 pathlib.Path(version_file).write_text(f"v{version} · {manifest.get('name', 'pack')}")
             except Exception:
                 pass
-        return f"ok v{version}"
+        return f"ok v{version}" + (f" ({learned_note})" if learned_note else "")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
