@@ -395,6 +395,27 @@ class NetszsuSource : AnimeHttpSource() {
             }
             hb.build()
         }.getOrNull()
+        // Route playback through the engine's localhost proxy: the
+        // engine fetches with its proven transports (curl/OkHttp
+        // bridge + captured ctx), while mpv/ExoPlayer only ever talk
+        // to 127.0.0.1.  Direct CDN URLs 403 in mpv (UA/TLS
+        // fingerprint allowlists) even when the engine verified the
+        // same URL moments earlier.
+        suspend fun proxiedUrl(u: String, obj: JsonObject): String {
+            val ctx = obj["ctx"]?.jsonObject ?: JsonObject(emptyMap())
+            val registered = runCatching {
+                postJson(
+                    "/api/stream/context",
+                    buildJsonObject {
+                        put("url", u)
+                        put("ctx", ctx)
+                    },
+                )["id"]?.jsonPrimitive?.contentOrNull
+            }.getOrNull()
+            if (registered.isNullOrBlank()) return u
+            val encoded = URLEncoder.encode(u, "UTF-8").replace("+", "%20")
+            return "$baseUrl/pr/$registered/$encoded/"
+        }
         // Up to three distinct direct streams: the player auto-picks
         // the first, the rest stay selectable when a CDN rejects one.
         val seen = mutableSetOf<String>()
@@ -402,12 +423,14 @@ class NetszsuSource : AnimeHttpSource() {
             val u = p.obj.str("url") ?: return@mapNotNull null
             if (!seen.add(u)) return@mapNotNull null
             val own = subsOf(p.obj)
+            val ctxUa = p.obj["ctx"]?.jsonObject?.str("user_agent")?.takeIf { it.isNotBlank() }
             Video(
-                videoUrl = u,
+                videoUrl = proxiedUrl(u, p.obj),
                 videoTitle = p.obj.str("quality")?.takeIf { it.isNotBlank() }
                     ?: p.obj.str("kind")?.takeIf { it.isNotBlank() } ?: "Netszsu",
                 headers = headersOf(p.obj),
                 subtitleTracks = if (own.isNotEmpty()) own else borrowedSubs,
+                mpvArgs = if (ctxUa != null) listOf("user-agent" to ctxUa) else emptyList(),
             )
         }.take(3)
         diag("returning ${videos.size} video(s)")
