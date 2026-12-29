@@ -1,0 +1,22 @@
+{
+  "format": "netszsu-api-pack",
+  "version": 13,
+  "name": "bundled providers (dec 2026, VM browser + broken-variant demotion)",
+  "createdAt": "2026-12-17",
+  "files": {
+    "api_first.py": "e041104061233c34ecc6c5bcc793405f0ff16542ef64ae4c2ad4c31aec64fcad",
+    "apilearn.py": "6266bbe745c577de54c60977c65a254d7f7a8165824df17f2a946286e9076dcc",
+    "embeds.py": "4d517e186d8092752142228fcefe3721c6a7c4543bb9e26237816f0e9c8fd315",
+    "embed.py": "91bd14842fdac6e53d101c0d5ef0a78fd5f80627804512e89113c255386c5daa",
+    "pipeline.py": "d56647d4a0144cbaff9c2b0818150961afccf5f631421c0fece069d3a57b0f06",
+    "resolve.py": "4bf972221aa7429c21796a81b22d9865caebf4cc207be87dab8031f1c61085ae",
+    "classify.py": "b3143188ffcb0ec1e17db8e72a9b99ed71e1e00cb6dc8974ff7c0bf4774c1d0a",
+    "vmengine.py": "00f9e07f65a04a5d2cb3b70ac826ecee0454ec83c9b707d29f67b54b122fa9d0",
+    "vm/vmbrowser.js": "10678c87ddff523663b62abbcd9edd845f92524966aef6f75eab561d2f5c352d",
+    "vm/vmdom.js": "fc5fc4c41badf61373b006ee6b2f5fd827ebdb4575fcc9eca5e94b4ee0c8e556",
+    "vm/vmnet.js": "cb4641659cf8543efa107cab56edc52cd00d0e2565fa44d1494cf01b3113a24a",
+    "vm/streamfind.js": "f0e500a571e981de89f832e2645acc4759083b7f54e271c7f897223d5233e6d6",
+    "vm/vmextract.js": "9f044e49a09c644dc22b12e3b19ee53117a88b3ad15ddd3fb97baa991b52c593"
+  },
+  "notes": "Resolver sniffs opaque masters and demotes variants whose early segments are placeholder images (1080p atlas) to healthy ones (720p); VM browser fast path + dacify YIFY subtitles."
+}

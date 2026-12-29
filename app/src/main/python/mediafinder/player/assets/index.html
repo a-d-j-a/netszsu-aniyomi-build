@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>mediafinder · streaming</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="shell" id="shell">
+
+  <!-- left rail / bottom nav -->
+  <nav class="rail" id="rail">
+    <div class="logo" title="mediafinder">m<span>f</span></div>
+    <button class="rail-item active" data-view="library"><span class="ri">▦</span><span>Library</span></button>
+    <button class="rail-item" data-view="discover"><span class="ri">✦</span><span>Discover</span></button>
+    <button class="rail-item" data-view="search"><span class="ri">⌕</span><span>Search</span></button>
+    <button class="rail-item" data-view="sites"><span class="ri">⊞</span><span>Sites</span></button>
+    <button class="rail-item" data-view="player"><span class="ri">▶</span><span>Player</span></button>
+    <div class="rail-spacer"></div>
+    <button class="rail-item" id="settings-btn"><span class="ri">⚙</span><span>Settings</span></button>
+  </nav>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobile-menu" aria-label="Menu">☰</button>
+      <div class="topbar-title" id="view-title">Library</div>
+      <input id="global-search" type="search" placeholder="Filter your library…" autocomplete="off">
+      <div class="badge" title="Titles, artwork and episode counts come from AniList">AniList metadata</div>
+      <button class="btn btn-accent" id="add-url-btn"><span>＋</span><span class="wide">Open URL</span></button>
+    </header>
+
+    <div class="views" id="views">
+
+      <!-- ---------------- LIBRARY ---------------- -->
+      <section class="view active" id="view-library">
+        <div class="hero" id="hero" hidden>
+          <img id="hero-banner" alt="">
+          <div class="hero-shade"></div>
+          <div class="hero-body">
+            <div class="hero-label">Continue watching</div>
+            <div class="hero-title" id="hero-title">—</div>
+            <div class="hero-meta" id="hero-meta"></div>
+            <button class="btn btn-accent" id="hero-play">▶ Resume</button>
+          </div>
+        </div>
+        <div class="section-head">
+          <h2>Your library</h2>
+          <div class="filters">
+            <select id="series-filter" aria-label="Series"><option value="">All series</option></select>
+            <select id="season-filter" aria-label="Season"><option value="">All seasons</option></select>
+            <span class="muted" id="library-count">0 items</span>
+          </div>
+        </div>
+        <div class="grid" id="library-grid"></div>
+      </section>
+
+      <!-- ---------------- DISCOVER ---------------- -->
+      <section class="view" id="view-discover">
+        <div class="section-head"><h2>Trending now</h2><button class="btn" id="refresh-discover">Refresh</button></div>
+        <div class="grid" id="discover-grid"></div>
+        <div class="section-head"><h2>Most popular</h2></div>
+        <div class="grid" id="popular-grid"></div>
+      </section>
+
+      <!-- ---------------- SEARCH ---------------- -->
+      <section class="view" id="view-search">
+        <div class="search-card">
+          <h2>Find streams with the engine</h2>
+          <p class="muted">The engine opens the site, searches, clicks the right result and extracts the stream. No site-specific code.</p>
+          <form id="search-form" class="search-form">
+            <input id="search-site" type="url" placeholder="https://example.com" autocomplete="off">
+            <input id="search-query" type="search" placeholder="Title, e.g. Noragami" autocomplete="off">
+            <select id="search-format" aria-label="Format">
+              <option value="any">Any format</option>
+              <option value="m3u8">HLS (m3u8)</option>
+              <option value="mp4">MP4</option>
+              <option value="mpd">DASH (mpd)</option>
+            </select>
+            <select id="search-quality" aria-label="Quality">
+              <option value="">Best quality</option>
+              <option value="1080">Up to 1080p</option>
+              <option value="720">Up to 720p</option>
+              <option value="480">Up to 480p</option>
+            </select>
+            <label class="check"><input type="checkbox" id="search-fast" checked> Fast</label>
+            <label class="check" title="Also collect every episode of the series"><input type="checkbox" id="search-episodes"> All episodes</label>
+            <button class="btn btn-accent" id="search-submit" type="submit">Search</button>
+            <button class="btn" id="search-cancel" type="button" hidden>Cancel</button>
+          </form>
+          <div class="cache-bar">
+            <span class="muted" id="cache-status">Cache: …</span>
+            <button class="btn btn-small" id="cache-clear" type="button">Clear cache</button>
+          </div>
+        </div>
+
+        <div class="job-panel" id="job-panel" hidden>
+          <div class="job-head"><span class="job-status" id="job-status">Running…</span><span class="muted" id="job-elapsed"></span></div>
+          <div class="job-log" id="job-log"></div>
+        </div>
+
+        <div id="search-meta"></div>
+        <div id="search-results"></div>
+      </section>
+
+      <!-- ---------------- SITES ---------------- -->
+      <section class="view" id="view-sites">
+        <div class="search-card">
+          <h2>Site directory</h2>
+          <p class="muted">Import a public directory of sites, pick the ones you are authorised to use, then batch-search them with the engine.</p>
+          <form id="sites-form" class="search-form">
+            <input id="sites-url" type="url" value="https://everythingmoe.com/" placeholder="Directory URL">
+            <button class="btn" type="submit">Import directory</button>
+            <span class="muted" id="sites-count">0 sites</span>
+          </form>
+        </div>
+        <div class="search-card">
+          <h2>Batch search</h2>
+          <form id="batch-form" class="search-form">
+            <input id="batch-query" type="search" placeholder="Title to search for" autocomplete="off">
+            <input id="batch-limit" type="number" min="1" max="25" value="5" aria-label="Number of sites">
+            <label class="check"><input type="checkbox" id="batch-fast" checked> Fast</label>
+            <button class="btn btn-accent" type="submit">Search selected sites</button>
+            <button class="btn" type="button" id="batch-cancel" hidden>Cancel</button>
+          </form>
+          <div class="job-panel" id="batch-panel" hidden>
+            <div class="job-head"><span class="job-status" id="batch-status">Running…</span><span class="muted" id="batch-elapsed"></span></div>
+            <div class="job-log" id="batch-log"></div>
+          </div>
+          <div id="batch-results"></div>
+        </div>
+        <div class="site-tools">
+          <button class="btn" id="sites-select-all">Select all</button>
+          <button class="btn" id="sites-select-none">Clear</button>
+          <input id="sites-filter" type="search" placeholder="Filter sites…">
+        </div>
+        <div class="site-list" id="site-list"></div>
+      </section>
+
+      <!-- ---------------- PLAYER ---------------- -->
+      <section class="view" id="view-player">
+        <div class="stage" id="stage">
+          <video id="video" playsinline webkit-playsinline preload="metadata"></video>
+          <div class="gesture-layer" id="gesture-layer" aria-hidden="true">
+            <div class="seek-flash" id="seek-flash"></div>
+            <div class="volume-flash" id="volume-flash"></div>
+          </div>
+          <div class="tap-hint" id="tap-hint">Tap to show controls · double-tap left/right to skip · swipe for volume</div>
+          <div class="spinner" id="spinner" hidden><div></div></div>
+          <div class="center-play" id="center-play" aria-hidden="true">▶</div>
+          <div class="controls" id="controls">
+            <div class="progress-row">
+              <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-buffered" id="buffered"></div>
+                <div class="progress-played" id="played"></div>
+                <div class="progress-thumb" id="thumb"></div>
+              </div>
+            </div>
+            <div class="control-row">
+              <button class="ctl" id="play-btn" title="Play/Pause (Space)" aria-label="Play/Pause"><span id="play-icon">▶</span></button>
+              <button class="ctl" id="back-btn" title="Back 10s" aria-label="Back 10 seconds"><span>↶<small>10</small></span></button>
+              <button class="ctl" id="fwd-btn" title="Forward 10s" aria-label="Forward 10 seconds"><span>↷<small>10</small></span></button>
+              <span class="time" id="time">0:00 / 0:00</span>
+              <span class="spacer"></span>
+              <button class="ctl menu-btn" id="speed-btn" title="Speed">1×</button>
+              <button class="ctl menu-btn" id="quality-btn" title="Quality">AUTO</button>
+              <button class="ctl menu-btn" id="subtitle-btn" title="Subtitles (C)" aria-label="Subtitles">CC</button>
+              <button class="ctl" id="mute-btn" title="Mute (M)" aria-label="Mute"><span id="mute-icon">🔊</span></button>
+              <input class="volume" id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+              <button class="ctl" id="episodes-btn" title="Episodes" aria-label="Episodes">☰</button>
+              <button class="ctl" id="pip-btn" title="Picture in Picture" aria-label="Picture in Picture">▣</button>
+              <button class="ctl" id="fullscreen-btn" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+            </div>
+            <div class="popup" id="popup" hidden></div>
+          </div>
+          <div class="toast" id="toast" hidden></div>
+          <div class="play-error" id="play-error" hidden>
+            <div class="play-error-title">Playback failed</div>
+            <div class="play-error-msg" id="play-error-msg"></div>
+            <div class="play-error-actions">
+              <button class="btn btn-accent" id="play-error-refresh">Refresh stream</button>
+              <button class="btn" id="play-error-next">Try another stream</button>
+              <button class="btn" id="play-error-retry">Retry</button>
+              <button class="btn" id="play-error-dismiss">Dismiss</button>
+            </div>
+          </div>
+          <div class="resume-prompt" id="resume-prompt" hidden>
+            <div class="resume-text" id="resume-text">Resume?</div>
+            <div class="resume-actions"><button class="btn" id="resume-no">Start over</button><button class="btn btn-accent" id="resume-yes">Resume</button></div>
+          </div>
+          <div class="episode-drawer" id="episode-drawer" hidden>
+            <div class="drawer-head"><strong id="drawer-title">Episodes</strong><button class="ctl" id="drawer-close">✕</button></div>
+            <div class="drawer-list" id="drawer-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div class="modal" id="detail-modal" hidden>
+  <div class="modal-card detail-card">
+    <button class="modal-close" id="detail-close">✕</button>
+    <div class="detail-banner" id="detail-banner"></div>
+    <div class="detail-top">
+      <img class="detail-cover" id="detail-cover" alt="">
+      <div class="detail-info">
+        <h2 id="detail-title">—</h2>
+        <div class="detail-meta" id="detail-meta"></div>
+        <div class="genres" id="detail-genres"></div>
+      </div>
+    </div>
+    <p class="detail-desc" id="detail-desc"></p>
+    <div class="detail-actions">
+      <button class="btn btn-accent" id="detail-find">⌕ Find streams</button>
+      <button class="btn" id="detail-play">▶ Play first episode</button>
+    </div>
+    <div class="detail-episodes" id="detail-episodes"></div>
+  </div>
+</div>
+
+<!-- Open URL modal -->
+<div class="modal" id="url-modal" hidden>
+  <div class="modal-card">
+    <h2>Open media URL</h2>
+    <p class="muted">Paste a stream URL you are authorised to play. HLS and direct video files work.</p>
+    <label for="url-input">Media URL</label>
+    <input id="url-input" type="url" placeholder="https://…/master.m3u8" autocomplete="off">
+    <label for="url-title">Name (optional)</label>
+    <input id="url-title" type="text" placeholder="Episode 1">
+    <div class="modal-actions"><button class="btn" id="url-cancel">Cancel</button><button class="btn btn-accent" id="url-play">Play</button></div>
+  </div>
+</div>
+
+<!-- Settings modal -->
+<div class="modal" id="settings-modal" hidden>
+  <div class="modal-card">
+    <h2>Settings</h2>
+    <label for="setting-site">Default search site</label>
+    <input id="setting-site" type="url" placeholder="https://example.com">
+    <label for="setting-quality">Preferred quality</label>
+    <select id="setting-quality"><option value="">Best available</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select>
+    <label class="check"><input type="checkbox" id="setting-fast"> Fast search (recommended)</label>
+    <p class="muted">Settings are stored in this browser.</p>
+    <div class="modal-actions"><button class="btn btn-accent" id="settings-close">Done</button></div>
+  </div>
+</div>
+
+<script src="/assets/hls.min.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

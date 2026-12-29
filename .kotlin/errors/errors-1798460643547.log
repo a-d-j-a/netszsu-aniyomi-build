@@ -1,0 +1,283 @@
+kotlin version: 2.4.0
+error message: java.lang.RuntimeException: Exception while generating code for:
+FUN name:invoke visibility:public modality:OPEN returnType:kotlin.Any? [suspend,operator]
+  VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:mihon.core.migration.migrations.SplitPreferencesMigration
+  VALUE_PARAMETER kind:Regular name:migrationContext index:1 type:mihon.core.migration.MigrationContext
+  VALUE_PARAMETER CONTINUATION_CLASS kind:Regular name:$completion index:2 type:kotlin.coroutines.Continuation<kotlin.Boolean>
+  overridden:
+    public abstract fun invoke (migrationContext: mihon.core.migration.MigrationContext, $completion: kotlin.coroutines.Continuation<kotlin.Boolean>): kotlin.Any? [suspend,operator] declared in mihon.core.migration.Migration
+  BLOCK_BODY
+    CLASS CONTINUATION_CLASS CLASS name:<Continuation> modality:FINAL visibility:public/*package*/ superTypes:[kotlin.coroutines.jvm.internal.ContinuationImpl]
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>
+      FIELD CONTINUATION_CLASS_RESULT_FIELD name:result type:kotlin.Result<kotlin.Any?> visibility:public/*package*/
+      FIELD FIELD_FOR_OUTER_THIS name:this$0 type:mihon.core.migration.migrations.SplitPreferencesMigration visibility:public/*package*/ [final]
+      FIELD name:label type:kotlin.Int visibility:public/*package*/
+      CONSTRUCTOR visibility:public/*package*/ returnType:mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> [primary]
+        VALUE_PARAMETER kind:Regular name:this$0 index:0 type:mihon.core.migration.migrations.SplitPreferencesMigration
+        VALUE_PARAMETER kind:Regular name:$completion index:1 type:kotlin.coroutines.Continuation<mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>>?
+        BLOCK_BODY
+          SET_FIELD 'FIELD FIELD_FOR_OUTER_THIS name:this$0 type:mihon.core.migration.migrations.SplitPreferencesMigration visibility:public/*package*/ [final] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>' type=kotlin.Unit origin=null
+            receiver: GET_VAR '<this>: mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>' type=mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> origin=null
+            value: GET_VAR 'this$0: mihon.core.migration.migrations.SplitPreferencesMigration declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>.<init>' type=mihon.core.migration.migrations.SplitPreferencesMigration origin=null
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> ($completion: kotlin.coroutines.Continuation<kotlin.Any?>?) declared in kotlin.coroutines.jvm.internal.ContinuationImpl'
+            ARG $completion: GET_VAR '$completion: kotlin.coroutines.Continuation<mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>>? declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>.<init>' type=kotlin.coroutines.Continuation<mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>>? origin=null
+      FUN name:invokeSuspend visibility:public modality:FINAL returnType:kotlin.Any?
+        VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> index:0 type:mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>
+        VALUE_PARAMETER kind:Regular name:$result index:1 type:kotlin.Result<kotlin.Any?>
+        overridden:
+          public abstract fun invokeSuspend ($result: kotlin.Result<kotlin.Any?>): kotlin.Any? declared in kotlin.coroutines.jvm.internal.ContinuationImpl
+        BLOCK_BODY
+          SET_FIELD 'FIELD CONTINUATION_CLASS_RESULT_FIELD name:result type:kotlin.Result<kotlin.Any?> visibility:public/*package*/ declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>' type=kotlin.Unit origin=null
+            receiver: GET_VAR '<this>: mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>.invokeSuspend' type=mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> origin=null
+            value: GET_VAR '$result: kotlin.Result<kotlin.Any?> declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>.invokeSuspend' type=kotlin.Result<kotlin.Any?> origin=null
+          SET_FIELD 'FIELD name:label type:kotlin.Int visibility:public/*package*/ declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>' type=kotlin.Unit origin=null
+            receiver: GET_VAR '<this>: mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>.invokeSuspend' type=mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> origin=null
+            value: CALL 'public final fun or (other: kotlin.Int): kotlin.Int [infix] declared in kotlin.Int' type=kotlin.Int origin=null
+              ARG <this>: GET_FIELD 'FIELD name:label type:kotlin.Int visibility:public/*package*/ declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>' type=kotlin.Int origin=null
+                receiver: GET_VAR '<this>: mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>.invokeSuspend' type=mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> origin=null
+              ARG other: CONST Int type=kotlin.Int value=-2147483648
+          RETURN type=kotlin.Nothing from='public final fun invokeSuspend ($result: kotlin.Result<kotlin.Any?>): kotlin.Any? declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>'
+            CALL 'public open fun invoke (migrationContext: mihon.core.migration.MigrationContext, $completion: kotlin.coroutines.Continuation<kotlin.Boolean>): kotlin.Any? [suspend,operator] declared in mihon.core.migration.migrations.SplitPreferencesMigration' type=kotlin.Any? origin=null
+              ARG <this>: GET_FIELD 'FIELD FIELD_FOR_OUTER_THIS name:this$0 type:mihon.core.migration.migrations.SplitPreferencesMigration visibility:public/*package*/ [final] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>' type=mihon.core.migration.migrations.SplitPreferencesMigration origin=null
+                receiver: GET_VAR '<this>: mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>.invokeSuspend' type=mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> origin=null
+              ARG migrationContext: CONST Null type=mihon.core.migration.MigrationContext? value=null
+              ARG $completion: GET_VAR '<this>: mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation>.invokeSuspend' type=mihon.core.migration.migrations.SplitPreferencesMigration.invoke.<Continuation> origin=null
+    VAR name:context type:android.app.Application [val]
+      BLOCK type=android.app.Application origin=FOLDED_ELVIS
+        WHEN type=android.app.Application origin=FOLDED_ELVIS
+          BRANCH
+            if: COMPOSITE type=kotlin.Boolean origin=null
+              VAR IR_TEMPORARY_VARIABLE name:tmp0_elvis_lhs type:android.app.Application? [val]
+                CALL 'public final fun get <T> (): T of mihon.core.migration.MigrationContext.get? [inline] declared in mihon.core.migration.MigrationContext' type=android.app.Application? origin=null
+                  TYPE_ARG T: android.app.Application
+                  ARG <this>: TYPE_OP type=mihon.core.migration.MigrationContext origin=IMPLICIT_CAST typeOperand=mihon.core.migration.MigrationContext
+                    GET_VAR 'migrationContext: mihon.core.migration.MigrationContext declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=mihon.core.migration.MigrationContext origin=null
+              CALL 'public final fun not (): kotlin.Boolean [operator] declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=null
+                  ARG arg0: GET_VAR 'val tmp0_elvis_lhs: android.app.Application? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=android.app.Application? origin=null
+                  ARG arg1: CONST Null type=kotlin.Nothing? value=null
+            then: GET_VAR 'val tmp0_elvis_lhs: android.app.Application? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=android.app.Application? origin=null
+          BRANCH
+            if: CONST Boolean type=kotlin.Boolean value=true
+            then: RETURN type=kotlin.Nothing from='public open fun invoke (migrationContext: mihon.core.migration.MigrationContext, $completion: kotlin.coroutines.Continuation<kotlin.Boolean>): kotlin.Any? [suspend,operator] declared in mihon.core.migration.migrations.SplitPreferencesMigration'
+              CONST Boolean type=kotlin.Boolean value=false
+    VAR name:uiPreferences type:eu.kanade.domain.ui.UiPreferences [val]
+      BLOCK type=eu.kanade.domain.ui.UiPreferences origin=FOLDED_ELVIS
+        WHEN type=eu.kanade.domain.ui.UiPreferences origin=FOLDED_ELVIS
+          BRANCH
+            if: COMPOSITE type=kotlin.Boolean origin=null
+              VAR IR_TEMPORARY_VARIABLE name:tmp1_elvis_lhs type:eu.kanade.domain.ui.UiPreferences? [val]
+                CALL 'public final fun get <T> (): T of mihon.core.migration.MigrationContext.get? [inline] declared in mihon.core.migration.MigrationContext' type=eu.kanade.domain.ui.UiPreferences? origin=null
+                  TYPE_ARG T: eu.kanade.domain.ui.UiPreferences
+                  ARG <this>: TYPE_OP type=mihon.core.migration.MigrationContext origin=IMPLICIT_CAST typeOperand=mihon.core.migration.MigrationContext
+                    GET_VAR 'migrationContext: mihon.core.migration.MigrationContext declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=mihon.core.migration.MigrationContext origin=null
+              CALL 'public final fun not (): kotlin.Boolean [operator] declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=null
+                  ARG arg0: GET_VAR 'val tmp1_elvis_lhs: eu.kanade.domain.ui.UiPreferences? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=eu.kanade.domain.ui.UiPreferences? origin=null
+                  ARG arg1: CONST Null type=kotlin.Nothing? value=null
+            then: GET_VAR 'val tmp1_elvis_lhs: eu.kanade.domain.ui.UiPreferences? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=eu.kanade.domain.ui.UiPreferences? origin=null
+          BRANCH
+            if: CONST Boolean type=kotlin.Boolean value=true
+            then: RETURN type=kotlin.Nothing from='public open fun invoke (migrationContext: mihon.core.migration.MigrationContext, $completion: kotlin.coroutines.Continuation<kotlin.Boolean>): kotlin.Any? [suspend,operator] declared in mihon.core.migration.migrations.SplitPreferencesMigration'
+              CONST Boolean type=kotlin.Boolean value=false
+    VAR name:prefs type:@[FlexibleNullability] android.content.SharedPreferences? [val]
+      CALL 'public open fun getDefaultSharedPreferences (p0: @[EnhancedNullability] android.content.Context): @[FlexibleNullability] android.content.SharedPreferences? declared in androidx.preference.PreferenceManager' type=@[FlexibleNullability] android.content.SharedPreferences? origin=null
+        ARG p0: GET_VAR 'val context: android.app.Application [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=android.app.Application origin=null
+    WHEN type=kotlin.Unit origin=IF
+      BRANCH
+        if: CALL 'public abstract fun isSet (): kotlin.Boolean declared in tachiyomi.core.common.preference.Preference' type=kotlin.Boolean origin=null
+          ARG <this>: CALL 'public final fun themeMode (): tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> declared in eu.kanade.domain.ui.UiPreferences' type=tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> origin=null
+            ARG <this>: GET_VAR 'val uiPreferences: eu.kanade.domain.ui.UiPreferences [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=eu.kanade.domain.ui.UiPreferences origin=null
+        then: BLOCK type=kotlin.Unit origin=null
+          CALL 'public final fun edit$default (<this>: android.content.SharedPreferences, commit: kotlin.Boolean, action: @[ExtensionFunctionType] kotlin.Function1<android.content.SharedPreferences.Editor, kotlin.Unit>, $mask0: kotlin.Int, $handler: kotlin.Any?): kotlin.Unit [inline] declared in androidx.core.content.SharedPreferencesKt' type=kotlin.Unit origin=DEFAULT_DISPATCH_CALL
+            ARG <this>: COMPOSITE type=android.content.SharedPreferences origin=null
+              CALL 'public final fun checkNotNull (object: kotlin.Any?): kotlin.Unit declared in kotlin.jvm.internal.Intrinsics' type=kotlin.Unit origin=null
+                ARG object: GET_VAR 'val prefs: @[FlexibleNullability] android.content.SharedPreferences? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=@[FlexibleNullability] android.content.SharedPreferences? origin=null
+              GET_VAR 'val prefs: @[FlexibleNullability] android.content.SharedPreferences? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=@[FlexibleNullability] android.content.SharedPreferences? origin=null
+            ARG commit: COMPOSITE type=kotlin.Boolean origin=DEFAULT_VALUE
+              CONST Boolean type=kotlin.Boolean value=false
+            ARG action: RICH_FUNCTION_REFERENCE type=@[ExtensionFunctionType] kotlin.Function1<android.content.SharedPreferences.Editor, kotlin.Unit> origin=INLINE_LAMBDA reflectionTarget='null'
+              overriddenFunctionSymbol: public abstract fun invoke (p1: P1 of kotlin.Function1): R of kotlin.Function1 [operator] declared in kotlin.Function1
+              bound $prefs: GET_VAR 'val prefs: @[FlexibleNullability] android.content.SharedPreferences? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=@[FlexibleNullability] android.content.SharedPreferences? origin=null
+              bound $uiPreferences: GET_VAR 'val uiPreferences: eu.kanade.domain.ui.UiPreferences [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke' type=eu.kanade.domain.ui.UiPreferences origin=null
+              invoke: FUN INLINE_LAMBDA name:invoke$lambda$0 visibility:private modality:FINAL returnType:kotlin.Unit
+                VALUE_PARAMETER BOUND_VALUE_PARAMETER kind:Regular name:$prefs index:0 type:@[FlexibleNullability] android.content.SharedPreferences?
+                VALUE_PARAMETER BOUND_VALUE_PARAMETER kind:Regular name:$uiPreferences index:1 type:eu.kanade.domain.ui.UiPreferences
+                VALUE_PARAMETER LAMBDA_EXTENSION_RECEIVER kind:Regular name:$this$edit index:2 type:android.content.SharedPreferences.Editor
+                BLOCK_BODY
+                  VAR name:$i$a$-edit$default-SplitPreferencesMigration$invoke$2 type:kotlin.Int [val]
+                    CONST Int type=kotlin.Int value=0
+                  VAR name:themeMode type:kotlin.String [val]
+                    BLOCK type=kotlin.String origin=FOLDED_ELVIS
+                      WHEN type=kotlin.String origin=FOLDED_ELVIS
+                        BRANCH
+                          if: COMPOSITE type=kotlin.Boolean origin=null
+                            VAR IR_TEMPORARY_VARIABLE name:tmp0_elvis_lhs type:@[EnhancedNullability] kotlin.String? [val]
+                              CALL 'public abstract fun getString (p0: @[FlexibleNullability] kotlin.String?, p1: @[EnhancedNullability] kotlin.String?): @[EnhancedNullability] kotlin.String? declared in android.content.SharedPreferences' type=@[EnhancedNullability] kotlin.String? origin=null
+                                ARG <this>: GET_VAR '$prefs: @[FlexibleNullability] android.content.SharedPreferences? declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=@[FlexibleNullability] android.content.SharedPreferences? origin=null
+                                ARG p0: CALL 'public abstract fun key (): kotlin.String declared in tachiyomi.core.common.preference.Preference' type=kotlin.String origin=null
+                                  ARG <this>: CALL 'public final fun themeMode (): tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> declared in eu.kanade.domain.ui.UiPreferences' type=tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> origin=null
+                                    ARG <this>: GET_VAR '$uiPreferences: eu.kanade.domain.ui.UiPreferences declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=eu.kanade.domain.ui.UiPreferences origin=null
+                                ARG p1: CONST Null type=kotlin.Nothing? value=null
+                            CALL 'public final fun not (): kotlin.Boolean [operator] declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+                              ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=null
+                                ARG arg0: GET_VAR 'val tmp0_elvis_lhs: @[EnhancedNullability] kotlin.String? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=@[EnhancedNullability] kotlin.String? origin=null
+                                ARG arg1: CONST Null type=kotlin.Nothing? value=null
+                          then: GET_VAR 'val tmp0_elvis_lhs: @[EnhancedNullability] kotlin.String? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=@[EnhancedNullability] kotlin.String? origin=null
+                        BRANCH
+                          if: CONST Boolean type=kotlin.Boolean value=true
+                          then: RETURN type=kotlin.Nothing from='private final fun invoke$lambda$0 ($prefs: @[FlexibleNullability] android.content.SharedPreferences?, $uiPreferences: eu.kanade.domain.ui.UiPreferences, $this$edit: android.content.SharedPreferences.Editor): kotlin.Unit declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke'
+                            GET_FIELD 'FIELD FIELD_FOR_OBJECT_INSTANCE name:INSTANCE type:kotlin.Unit visibility:public [final,static] declared in kotlin.Unit' type=kotlin.Unit origin=null
+                  COMPOSITE type=kotlin.Unit origin=null
+                    CALL 'public abstract fun putString (p0: @[FlexibleNullability] kotlin.String?, p1: @[EnhancedNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+                      ARG <this>: GET_VAR '$this$edit: android.content.SharedPreferences.Editor declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=android.content.SharedPreferences.Editor origin=null
+                      ARG p0: CALL 'public abstract fun key (): kotlin.String declared in tachiyomi.core.common.preference.Preference' type=kotlin.String origin=null
+                        ARG <this>: CALL 'public final fun themeMode (): tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> declared in eu.kanade.domain.ui.UiPreferences' type=tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> origin=null
+                          ARG <this>: GET_VAR '$uiPreferences: eu.kanade.domain.ui.UiPreferences declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=eu.kanade.domain.ui.UiPreferences origin=null
+                      ARG p1: CALL 'public final fun uppercase (<this>: kotlin.String): kotlin.String [inline] declared in kotlin.text.StringsKt' type=kotlin.String origin=null
+                        ARG <this>: GET_VAR 'val themeMode: kotlin.String [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=kotlin.String origin=null
+                    COMPOSITE type=kotlin.Unit origin=null
+            ARG $mask0: CONST Int type=kotlin.Int value=1
+            ARG $handler: CONST Null type=kotlin.Any? value=null
+    RETURN type=kotlin.Nothing from='public open fun invoke (migrationContext: mihon.core.migration.MigrationContext, $completion: kotlin.coroutines.Continuation<kotlin.Boolean>): kotlin.Any? [suspend,operator] declared in mihon.core.migration.migrations.SplitPreferencesMigration'
+      CONST Boolean type=kotlin.Boolean value=true
+
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:61)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate$default(FunctionCodegen.kt:54)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethodNode(ClassCodegen.kt:422)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generateMethod(ClassCodegen.kt:439)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ClassCodegen.generate(ClassCodegen.kt:168)
+	at org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.generateFile(JvmIrCodegenFactory.kt:465)
+	at org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.invokeCodegen(JvmIrCodegenFactory.kt:431)
+	at org.jetbrains.kotlin.cli.jvm.compiler.KotlinToJVMBytecodeCompiler.runCodegen$org_jetbrains_kotlin_cli_jvm(KotlinToJVMBytecodeCompiler.kt:387)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase.executePhase(JvmBackendPipelinePhase.kt:91)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase.executePhase(JvmBackendPipelinePhase.kt:28)
+	at org.jetbrains.kotlin.cli.pipeline.PipelinePhase.phaseBody(PipelinePhase.kt:63)
+	at org.jetbrains.kotlin.cli.pipeline.PipelinePhase.phaseBody(PipelinePhase.kt:53)
+	at org.jetbrains.kotlin.config.phaser.NamedCompilerPhase.invoke(CompilerPhase.kt:102)
+	at org.jetbrains.kotlin.backend.common.phaser.CompositePhase.invoke(PhaseBuilders.kt:22)
+	at org.jetbrains.kotlin.config.phaser.CompilerPhaseKt.invokeToplevel(CompilerPhase.kt:53)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.runPhasedPipeline(AbstractCliPipeline.kt:135)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.executeAndReturnPipeLineArtifact(AbstractCliPipeline.kt:89)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.executeAndReturnPipeLineArtifact$default(AbstractCliPipeline.kt:49)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.execute(AbstractCliPipeline.kt:40)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecutePhased(K2JVMCompiler.kt:54)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecutePhased(K2JVMCompiler.kt:45)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.execImpl(CLICompiler.kt:94)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.exec(CLICompiler.kt:366)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1918)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.RuntimeException: Exception while generating code for:
+FUN INLINE_LAMBDA name:invoke$lambda$0 visibility:private modality:FINAL returnType:kotlin.Unit
+  VALUE_PARAMETER BOUND_VALUE_PARAMETER kind:Regular name:$prefs index:0 type:@[FlexibleNullability] android.content.SharedPreferences?
+  VALUE_PARAMETER BOUND_VALUE_PARAMETER kind:Regular name:$uiPreferences index:1 type:eu.kanade.domain.ui.UiPreferences
+  VALUE_PARAMETER LAMBDA_EXTENSION_RECEIVER kind:Regular name:$this$edit index:2 type:android.content.SharedPreferences.Editor
+  BLOCK_BODY
+    VAR name:$i$a$-edit$default-SplitPreferencesMigration$invoke$2 type:kotlin.Int [val]
+      CONST Int type=kotlin.Int value=0
+    VAR name:themeMode type:kotlin.String [val]
+      BLOCK type=kotlin.String origin=FOLDED_ELVIS
+        WHEN type=kotlin.String origin=FOLDED_ELVIS
+          BRANCH
+            if: COMPOSITE type=kotlin.Boolean origin=null
+              VAR IR_TEMPORARY_VARIABLE name:tmp0_elvis_lhs type:@[EnhancedNullability] kotlin.String? [val]
+                CALL 'public abstract fun getString (p0: @[FlexibleNullability] kotlin.String?, p1: @[EnhancedNullability] kotlin.String?): @[EnhancedNullability] kotlin.String? declared in android.content.SharedPreferences' type=@[EnhancedNullability] kotlin.String? origin=null
+                  ARG <this>: GET_VAR '$prefs: @[FlexibleNullability] android.content.SharedPreferences? declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=@[FlexibleNullability] android.content.SharedPreferences? origin=null
+                  ARG p0: CALL 'public abstract fun key (): kotlin.String declared in tachiyomi.core.common.preference.Preference' type=kotlin.String origin=null
+                    ARG <this>: CALL 'public final fun themeMode (): tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> declared in eu.kanade.domain.ui.UiPreferences' type=tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> origin=null
+                      ARG <this>: GET_VAR '$uiPreferences: eu.kanade.domain.ui.UiPreferences declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=eu.kanade.domain.ui.UiPreferences origin=null
+                  ARG p1: CONST Null type=kotlin.Nothing? value=null
+              CALL 'public final fun not (): kotlin.Boolean [operator] declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+                ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=null
+                  ARG arg0: GET_VAR 'val tmp0_elvis_lhs: @[EnhancedNullability] kotlin.String? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=@[EnhancedNullability] kotlin.String? origin=null
+                  ARG arg1: CONST Null type=kotlin.Nothing? value=null
+            then: GET_VAR 'val tmp0_elvis_lhs: @[EnhancedNullability] kotlin.String? [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=@[EnhancedNullability] kotlin.String? origin=null
+          BRANCH
+            if: CONST Boolean type=kotlin.Boolean value=true
+            then: RETURN type=kotlin.Nothing from='private final fun invoke$lambda$0 ($prefs: @[FlexibleNullability] android.content.SharedPreferences?, $uiPreferences: eu.kanade.domain.ui.UiPreferences, $this$edit: android.content.SharedPreferences.Editor): kotlin.Unit declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke'
+              GET_FIELD 'FIELD FIELD_FOR_OBJECT_INSTANCE name:INSTANCE type:kotlin.Unit visibility:public [final,static] declared in kotlin.Unit' type=kotlin.Unit origin=null
+    COMPOSITE type=kotlin.Unit origin=null
+      CALL 'public abstract fun putString (p0: @[FlexibleNullability] kotlin.String?, p1: @[EnhancedNullability] kotlin.String?): @[FlexibleNullability] android.content.SharedPreferences.Editor? declared in android.content.SharedPreferences.Editor' type=@[FlexibleNullability] android.content.SharedPreferences.Editor? origin=null
+        ARG <this>: GET_VAR '$this$edit: android.content.SharedPreferences.Editor declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=android.content.SharedPreferences.Editor origin=null
+        ARG p0: CALL 'public abstract fun key (): kotlin.String declared in tachiyomi.core.common.preference.Preference' type=kotlin.String origin=null
+          ARG <this>: CALL 'public final fun themeMode (): tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> declared in eu.kanade.domain.ui.UiPreferences' type=tachiyomi.core.common.preference.Preference<eu.kanade.domain.ui.model.ThemeMode> origin=null
+            ARG <this>: GET_VAR '$uiPreferences: eu.kanade.domain.ui.UiPreferences declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=eu.kanade.domain.ui.UiPreferences origin=null
+        ARG p1: CALL 'public final fun uppercase (<this>: kotlin.String): kotlin.String [inline] declared in kotlin.text.StringsKt' type=kotlin.String origin=null
+          ARG <this>: GET_VAR 'val themeMode: kotlin.String [val] declared in mihon.core.migration.migrations.SplitPreferencesMigration.invoke.invoke$lambda$0' type=kotlin.String origin=null
+      COMPOSITE type=kotlin.Unit origin=null
+
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:61)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrSourceCompilerForInline.generateLambdaBody(IrSourceCompilerForInline.kt:72)
+	at org.jetbrains.kotlin.codegen.inline.ExpressionLambda.generateLambdaBody(LambdaInfo.kt:75)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen.genValueAndPut(IrInlineCodegen.kt:125)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall$handleParameter(ExpressionCodegen.kt:535)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:548)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrCall.accept(IrCall.kt:24)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitStatementContainer(ExpressionCodegen.kt:492)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitContainerExpression(ExpressionCodegen.kt:506)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitContainerExpression(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitor.visitBlock(IrVisitor.kt:125)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlock(ExpressionCodegen.kt:430)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlock(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrBlock.accept(IrBlock.kt:18)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitWhen(ExpressionCodegen.kt:1050)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitWhen(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrWhen.accept(IrWhen.kt:24)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitStatementContainer(ExpressionCodegen.kt:492)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlockBody(ExpressionCodegen.kt:497)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlockBody(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrBlockBody.accept(IrBlockBody.kt:20)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.generate(ExpressionCodegen.kt:234)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.doGenerate(FunctionCodegen.kt:134)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.generate(FunctionCodegen.kt:58)
+	... 38 more
+Caused by: java.lang.OutOfMemoryError: GC overhead limit exceeded
+	at org.jetbrains.org.objectweb.asm.tree.MethodNode.visitMethodInsn(MethodNode.java:379)
+	at org.jetbrains.org.objectweb.asm.MethodVisitor.visitMethodInsn(MethodVisitor.java:450)
+	at org.jetbrains.kotlin.codegen.inline.MaxStackFrameSizeAndLocalsCalculator.visitMethodInsn(MaxStackFrameSizeAndLocalsCalculator.kt:120)
+	at org.jetbrains.org.objectweb.asm.commons.InstructionAdapter.invokestatic(InstructionAdapter.java:1177)
+	at org.jetbrains.org.objectweb.asm.commons.InstructionAdapter.visitMethodInsn(InstructionAdapter.java:531)
+	at org.jetbrains.org.objectweb.asm.MethodVisitor.visitMethodInsn(MethodVisitor.java:450)
+	at org.jetbrains.org.objectweb.asm.tree.MethodInsnNode.accept(MethodInsnNode.java:115)
+	at org.jetbrains.org.objectweb.asm.tree.InsnList.accept(InsnList.java:144)
+	at org.jetbrains.org.objectweb.asm.tree.MethodNode.accept(MethodNode.java:749)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen.inlineCall(IrInlineCodegen.kt:371)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCodegen.genInlineCall(IrInlineCodegen.kt:71)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrInlineCallGenerator.genCall(IrInlineCallGenerator.kt:36)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:579)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrCall.accept(IrCall.kt:24)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.gen(ExpressionCodegen.kt:215)
+	at org.jetbrains.kotlin.backend.jvm.codegen.IrCallGenerator.genValueAndPut(IrCallGenerator.kt:48)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall$handleParameter(ExpressionCodegen.kt:535)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:548)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitCall(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrCall.accept(IrCall.kt:24)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitStatementContainer(ExpressionCodegen.kt:492)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitContainerExpression(ExpressionCodegen.kt:506)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitContainerExpression(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitor.visitComposite(IrVisitor.kt:128)
+	at org.jetbrains.kotlin.ir.expressions.IrComposite.accept(IrComposite.kt:18)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitStatementContainer(ExpressionCodegen.kt:492)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlockBody(ExpressionCodegen.kt:497)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.visitBlockBody(ExpressionCodegen.kt:141)
+	at org.jetbrains.kotlin.ir.expressions.IrBlockBody.accept(IrBlockBody.kt:20)
+	at org.jetbrains.kotlin.backend.jvm.codegen.ExpressionCodegen.generate(ExpressionCodegen.kt:234)
+	at org.jetbrains.kotlin.backend.jvm.codegen.FunctionCodegen.doGenerate(FunctionCodegen.kt:134)
+
+

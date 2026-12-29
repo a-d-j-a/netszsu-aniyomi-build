@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-ui="aniyomi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141218">
+<title>netszsu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23211f26'/%3E%3Cpath d='M11 8.5l8 5.5-8 5.5z' fill='%23d0bcff'/%3E%3C/svg%3E">
+<script src="/aniyomi/vendor/hls.min.js"></script>
+<link rel="stylesheet" href="/aniyomi/app.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-mark">
+    <svg viewBox="0 0 28 28" width="72" height="72"><rect width="28" height="28" rx="8" fill="#211f26"/><path d="M11 8.5l8 5.5-8 5.5z" fill="#d0bcff"/></svg>
+  </div>
+  <div class="splash-word">netszsu</div>
+  <div class="splash-load" aria-hidden="true"><i></i></div>
+  <div class="splash-status" id="splash-status">Starting</div>
+</div>
+
+
+<div id="app">
+  <nav id="rail" aria-label="Primary">
+    <div class="rail-brand"><svg viewBox="0 0 28 28" class="brand-mark"><rect width="28" height="28" rx="8" fill="#211f26"/><path d="M11 8.5l8 5.5-8 5.5z" fill="#d0bcff"/></svg><span class="rail-brand-name">netszsu</span></div>
+    <div id="rail-nav"></div>
+    <div class="rail-foot">
+      <div class="conn-pill" id="conn-pill"><span class="conn-dot"></span><span id="conn-text">Checking engine…</span></div>
+      <button type="button" class="rail-profile" id="rail-profile"><span class="avatar" id="rail-avatar">A</span><span class="rail-profile-txt"><b id="rail-profile-name">Anime</b><small id="rail-profile-mode">Anime</small></span></button>
+    </div>
+  </nav>
+  <div id="main-col">
+    <header id="toolbar">
+      <div class="tb-brand"><svg viewBox="0 0 28 28" class="brand-mark sm"><rect width="28" height="28" rx="8" fill="#211f26"/><path d="M11 8.5l8 5.5-8 5.5z" fill="#d0bcff"/></svg><span>netszsu</span><span id="tb-count-pill" class="an-count-pill" hidden></span></div>
+      <div class="tb-actions">
+        <button class="icon-btn" id="btn-tb-random" aria-label="Random title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg></button>
+        <button class="icon-btn" id="btn-tb-refresh" aria-label="Refresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+        <button class="icon-btn" id="btn-tb-search" aria-label="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l3.5 3.5"/></svg></button>
+        <button class="icon-btn an-tb-btn" id="btn-tb-filter" aria-label="Filter"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8z"/></svg></button>
+        <button class="icon-btn an-tb-btn" id="btn-tb-cal" aria-label="Filter by date"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+        <button class="icon-btn an-tb-btn" id="btn-tb-clearhist" aria-label="Clear history"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
+        <button class="icon-btn an-tb-btn" id="btn-tb-overflow" aria-label="More options"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+        <button class="icon-btn" id="btn-tb-bell" aria-label="Notifications"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge-dot" id="bell-dot" hidden></span></button>
+        <button class="avatar-btn" id="btn-tb-avatar" aria-label="Profile"><span class="avatar" id="tb-avatar">A</span></button>
+      </div>
+    </header>
+    <nav id="topnav" aria-label="Primary"></nav>
+    <div id="loadbar" hidden aria-hidden="true"><i></i></div>
+    <main id="views">
+      <section class="view" id="view-home"></section>
+      <section class="view" id="view-discover" hidden></section>
+      <section class="view" id="view-library" hidden></section>
+      <section class="view" id="view-downloads" hidden></section>
+      <section class="view" id="view-settings" hidden></section>
+    </main>
+    <nav id="tabbar" aria-label="Primary"></nav>
+  </div>
+</div>
+
+<div id="pickerPage" hidden>
+  <div class="picker-bg" aria-hidden="true">
+    <div class="picker-bg-track"><div class="picker-bg-inner" id="picker-bg-inner"></div></div>
+    <div class="picker-bg-glow"></div>
+    <div class="picker-bg-shade"></div>
+  </div>
+  <div class="picker-top">
+    <svg viewBox="0 0 28 28" class="brand-mark sm"><rect width="28" height="28" rx="8" fill="#211f26"/><path d="M11 8.5l8 5.5-8 5.5z" fill="#d0bcff"/></svg>
+    <span>netszsu</span>
+  </div>
+  <h1 class="picker-title">Who's watching?</h1>
+  <div class="picker-grid" id="picker-grid"></div>
+  <button type="button" class="btn-ghost ripple" id="picker-manage">Manage profiles</button>
+</div>
+
+
+<div id="detail" hidden>
+  <div id="detail-scroll"></div>
+</div>
+
+<!-- Player -->
+<div id="player" hidden>
+  <video id="mv" playsinline crossorigin="anonymous" preload="metadata"></video>
+  <div class="p-brightness" id="p-brightness"></div>
+  <div class="p-gesture" id="p-gesture"></div>
+  <div class="p-speed-badge" id="p-speed-badge" hidden>2×</div>
+
+  <div class="p-top" id="p-top">
+    <button class="p-icon-btn" id="p-back" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>
+    <div class="p-title-wrap">
+      <div class="p-title" id="p-title">—</div>
+      <div class="p-sub" id="p-sub">—</div>
+    </div>
+    <span class="p-source-badge" id="p-source-badge" hidden>Stream</span>
+    <button class="p-icon-btn" id="p-settings-btn" aria-label="Player settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
+  </div>
+
+  <div class="p-center" id="p-center">
+    <button class="p-center-btn" id="p-rw" aria-label="Back 10 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1.8L6.6 6 12 10.2V7c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z" opacity=".95"/><text x="12" y="15.6" font-size="5.2" font-weight="700" fill="#000" text-anchor="middle" stroke="none">10</text></svg></button>
+    <button class="p-playpause" id="p-playpause" aria-label="Play or pause"><svg id="p-pp-icon" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="p-center-btn" id="p-ff" aria-label="Forward 10 seconds"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1.8L17.4 6 12 10.2V7c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6h2c0 4.4-3.6 8-8 8s-8-3.6-8-8 3.6-8 8-8z" opacity=".95"/><text x="12" y="15.6" font-size="5.2" font-weight="700" fill="#000" text-anchor="middle" stroke="none">10</text></svg></button>
+  </div>
+
+  <button class="p-skip" id="p-skip-intro" hidden>Skip intro</button>
+  <button class="p-skip right" id="p-skip-outro" hidden>Skip outro</button>
+
+  <div class="p-nextcard" id="p-nextcard" hidden>
+    <img id="p-nextcard-img" alt="">
+    <div class="p-nextcard-txt"><small>Up next</small><b id="p-nextcard-title">Episode 2</b></div>
+    <div class="p-nextcard-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" id="p-nextcard-ring"/></svg><span id="p-nextcard-count">8</span></div>
+    <button class="p-nextcard-play" id="p-nextcard-play">Play now</button>
+    <button class="p-nextcard-cancel" id="p-nextcard-cancel">Cancel</button>
+  </div>
+
+  <div class="p-endscreen" id="p-endscreen" hidden>
+    <div class="p-endscreen-card">
+      <div class="p-endscreen-title" id="p-endscreen-title">Thanks for watching</div>
+      <div class="p-endscreen-actions">
+        <button class="btn-primary" id="p-replay">↺ Replay</button>
+        <button class="btn-ghost" id="p-play-next-ep" hidden>Next episode</button>
+        <button class="btn-ghost" id="p-endscreen-back">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-bottom" id="p-bottom">
+    <div class="p-scrub-wrap" id="p-scrub-wrap">
+      <div class="p-scrub" id="p-scrub">
+        <div class="p-scrub-track"></div>
+        <div class="p-buffered" id="p-buffered"></div>
+        <div class="p-segments" id="p-segments"></div>
+        <div class="p-played" id="p-played"></div>
+        <div class="p-scrub-thumb" id="p-scrub-thumb"></div>
+      </div>
+      <div class="p-scrub-tip" id="p-scrub-tip" hidden>0:00</div>
+      <video id="p-scrub-preview" muted playsinline preload="metadata" aria-hidden="true" hidden></video>
+    </div>
+    <div class="p-controls-row">
+      <button class="p-icon-btn" id="p-playpause-sm" aria-label="Play or pause"><svg id="p-pp-icon-sm" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <span class="p-time" id="p-time" title="Tap to show time remaining">0:00 / 0:00</span>
+      <button class="p-icon-btn p-speed-btn" id="p-speed-btn" aria-label="Playback speed">1×</button>
+      <span class="p-chapter-label" id="p-chapter-label"></span>
+      <div class="p-controls-right">
+        <span class="p-vol-group">
+          <button class="p-icon-btn" id="p-vol-btn" aria-label="Mute"></button>
+          <span class="p-vol-slider-wrap"><input type="range" id="p-vol-slider" min="0" max="1" step="0.05" value="0.75" aria-label="Volume"></span>
+        </span>
+        <button class="p-icon-btn" id="p-prev-ep" aria-label="Previous episode"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+        <button class="p-icon-btn" id="p-next-ep" aria-label="Next episode"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+        <button class="p-icon-btn" id="p-sleep-btn" aria-label="Sleep timer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><span class="p-mini-badge" id="p-sleep-badge" hidden></span></button>
+        <button class="p-icon-btn" id="p-cc" aria-label="Subtitles (long-press to toggle)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><text x="12" y="15.5" font-size="8" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle">CC</text></svg></button>
+        <button class="p-icon-btn" id="p-chapters-btn" aria-label="Chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></button>
+        <button class="p-icon-btn" id="p-lock" aria-label="Lock controls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        <button class="p-icon-btn" id="p-rotate" aria-label="Rotate / orientation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 18h.01"/></svg></button>
+        <button class="p-icon-btn" id="p-pip" aria-label="Picture in picture"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="12" y="12.5" width="7" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg></button>
+        <button class="p-icon-btn" id="p-fullscreen" aria-label="Fullscreen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H4v4M16 3h4v4M8 21H4v-4M16 21h4v-4"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <button class="p-unlock" id="p-unlock" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;margin-right:6px"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.7-1.5"/></svg>Tap to unlock controls</button>
+
+  <div class="p-buffer" id="p-buffer" hidden>
+    <div class="spinner"></div>
+    <div class="p-buffer-text" id="p-buffer-text">Loading…</div>
+  </div>
+
+  <div class="p-finding" id="p-finding" hidden>
+    <div class="p-finding-card">
+      <div class="p-finding-head"><div class="spinner small"></div><div><b>Getting a stream…</b><small id="p-finding-log">Contacting servers…</small></div></div>
+      <div class="p-finding-steps" id="p-finding-steps"></div>
+      <div class="p-finding-actions">
+        <button class="btn-primary" id="p-finding-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-error" id="p-error" hidden>
+    <div class="p-error-card">
+      <div class="p-error-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></div>
+      <b id="p-error-title">This stream won’t play</b>
+      <p id="p-error-msg">The server didn’t return a playable stream.</p>
+      <div class="p-error-actions">
+        <button class="btn-ghost" id="p-error-others">Try another server</button>
+        <button class="btn-primary" id="p-error-retry">Try again</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="sheet-root" hidden>
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle" id="sheet-handle"><span></span></div>
+    <div class="sheet-head"><h3 id="sheet-title"></h3><button class="icon-btn" id="sheet-close" aria-label="Close">✕</button></div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+
+
+<div id="dialog-root" hidden>
+  <div class="sheet-backdrop"></div>
+  <div class="dialog" id="dialog" role="alertdialog" aria-modal="true">
+    <h3 id="dialog-title"></h3>
+    <p id="dialog-msg"></p>
+    <div id="dialog-input-wrap" hidden><input id="dialog-input" type="text"></div>
+    <div class="dialog-actions">
+      <button class="btn-ghost" id="dialog-cancel">Cancel</button>
+      <button class="btn-primary" id="dialog-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="toast-root" aria-live="polite"></div>
+
+<script>window.__UIVARIANT='aniyomi';</script>
+<script src="/aniyomi/core.js"></script>
+<script src="/aniyomi/app.js"></script>
+<script src="/aniyomi/player.js"></script>
+</body>
+</html>
