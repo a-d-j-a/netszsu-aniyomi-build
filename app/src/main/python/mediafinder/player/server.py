@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import io
 import json
 import mimetypes
 import os
@@ -33,7 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import anilist, cinemeta, itunes, sitedir, subcache, tvmaze
-from ..http import DEFAULT_UA
+from ..http import DEFAULT_UA, HttpResponse, fetch_sync
 from ..util import replayable_headers
 from .jobs import JobManager, batch_search, engine_search
 
@@ -80,6 +81,32 @@ def _build_opener() -> urllib.request.OpenerDirector:
 
 
 _OPENER = _build_opener()
+
+
+class _CaseInsensitiveHeaders(dict):  # type: ignore[type-arg]
+    """Dict with case-insensitive .get (engine headers are lowercased)."""
+
+    def get(self, key: Any, default: Any = None) -> Any:  # type: ignore[override]
+        return super().get(str(key).lower(), default)
+
+
+class _FetchedResponse:
+    """Adapt mediafinder.http.HttpResponse to the urllib-response shape
+    _send_upstream expects (.status, .headers.get, .read(n))."""
+
+    def __init__(self, resp: HttpResponse) -> None:
+        self.status = resp.status
+        self._url = resp.url
+        self._bio = io.BytesIO(resp.body or b"")
+        self.headers = _CaseInsensitiveHeaders(
+            {str(k).lower(): v for k, v in (resp.headers or {}).items()}
+        )
+
+    def read(self, n: int = -1) -> bytes:
+        return self._bio.read(n)
+
+    def geturl(self) -> str:
+        return self._url
 
 
 def _row_limit(parsed: Any, default: int = 12) -> int:
@@ -1201,54 +1228,56 @@ class PlayerHandler(BaseHTTPRequestHandler):
         if range_header and not _looks_like_segment(url):
             headers["range"] = range_header
 
+        # Fetch through the engine HTTP stack (fetch_sync), NOT raw
+        # urllib: CDNs that fingerprint-block CPython TLS (403) pass
+        # via the curl / Android-OkHttp bridge fallbacks the engine
+        # already verified this URL with.  A proxy that re-verifies
+        # with a weaker transport than the engine is useless.
         last_error = ""
         for attempt in range(1, PROXY_ATTEMPTS + 1):
-            request = urllib.request.Request(url, headers=headers)
-            try:
-                with _OPENER.open(request, timeout=PROXY_TIMEOUT) as response:
-                    self._send_upstream(response, url, ctx_id)
-                    return
-            except urllib.error.HTTPError as exc:
-                # A gateway error or a rate limit is worth another try: the
-                # very same URL works a second later.
-                if exc.code in (429, 500, 502, 503, 504) and attempt < PROXY_ATTEMPTS:
-                    time.sleep(PROXY_RETRY_DELAY * attempt)
-                    continue
-                # A subtitle file is often served by a host that refuses the
-                # video's referer.  One plain retry without the captured
-                # context is worth it: it is the difference between a working
-                # subtitle track and no subtitles at all.
-                if exc.code in (401, 403) and _is_subtitle_url(
-                    url, (exc.headers or {}).get("Content-Type", "")
-                ):
-                    # Some subtitle hosts refuse the video's captured
-                    # headers but *require* the page Referer; others
-                    # refuse any referer.  Try referer-preserving first,
-                    # then the fully plain retry.
-                    if self._proxy_subtitle_plain(
-                        url,
-                        headers,
-                        referer=headers.get("referer") or None,
-                        origin=headers.get("origin") or None,
-                    ):
-                        return
-                    if self._proxy_subtitle_plain(url, headers):
-                        return
-                # Surface the real status so the UI can say "expired /
-                # forbidden" instead of retrying forever.
-                self._log_error(f"upstream HTTP {exc.code} for {url}")
-                self._error(exc.code, f"upstream HTTP {exc.code}")
-                return
-            except Exception as exc:
-                # Connection reset, truncated read, timeout, DNS hiccup: the
-                # request never reached the player, so it is safe to retry.
-                last_error = f"{type(exc).__name__}: {exc}"
+            resp = fetch_sync(url, headers=headers, timeout=PROXY_TIMEOUT)
+            if resp.status == 0:
+                # Transport failure: safe to retry.
+                last_error = resp.error or "transport failure"
                 if attempt < PROXY_ATTEMPTS:
                     time.sleep(PROXY_RETRY_DELAY * attempt)
                     continue
                 self._log_error(f"upstream failure for {url}: {last_error}")
                 self._error(502, last_error)
                 return
+            # A gateway error or a rate limit is worth another try: the
+            # very same URL works a second later.
+            if resp.status in (429, 500, 502, 503, 504) and attempt < PROXY_ATTEMPTS:
+                time.sleep(PROXY_RETRY_DELAY * attempt)
+                continue
+            # A subtitle file is often served by a host that refuses the
+            # video's referer.  One plain retry without the captured
+            # context is worth it: it is the difference between a working
+            # subtitle track and no subtitles at all.
+            if resp.status in (401, 403) and _is_subtitle_url(
+                url, resp.headers.get("content-type", "")
+            ):
+                # Some subtitle hosts refuse the video's captured
+                # headers but *require* the page Referer; others
+                # refuse any referer.  Try referer-preserving first,
+                # then the fully plain retry.
+                if self._proxy_subtitle_plain(
+                    url,
+                    headers,
+                    referer=headers.get("referer") or None,
+                    origin=headers.get("origin") or None,
+                ):
+                    return
+                if self._proxy_subtitle_plain(url, headers):
+                    return
+            if resp.status >= 400:
+                # Surface the real status so the UI can say "expired /
+                # forbidden" instead of retrying forever.
+                self._log_error(f"upstream HTTP {resp.status} for {url}")
+                self._error(resp.status, f"upstream HTTP {resp.status}")
+                return
+            self._send_upstream(_FetchedResponse(resp), url, ctx_id)
+            return
 
     def _proxy_subtitle_plain(
         self,
@@ -1270,22 +1299,21 @@ class PlayerHandler(BaseHTTPRequestHandler):
             plain_headers["Referer"] = referer
         if origin:
             plain_headers["Origin"] = origin
-        request = urllib.request.Request(url, headers=plain_headers)
-        try:
-            with _OPENER.open(request, timeout=PROXY_TIMEOUT) as response:
-                data = response.read()
-                ctype = response.headers.get("Content-Type", "text/vtt")
-                data, ctype = _to_webvtt(data, ctype, url)
-                self.send_response(getattr(response, "status", 200) or 200)
-                self.send_header("Content-Type", ctype)
-                self.send_header("Access-Control-Allow-Origin", "*")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
-                return True
-        except Exception as exc:
-            self._log_error(f"subtitle retry failed for {url}: {exc}")
+        resp = fetch_sync(url, headers=plain_headers, timeout=PROXY_TIMEOUT)
+        if resp.status == 0 or resp.status >= 400:
+            self._log_error(f"subtitle retry failed for {url}: HTTP {resp.status}")
             return False
+        data = resp.body or b""
+        ctype = resp.headers.get("content-type", "text/vtt")
+        data, ctype = _to_webvtt(data, ctype, url)
+        self.send_response(resp.status or 200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(data)
+        return True
 
     def _send_upstream(
         self, response: Any, url: str, ctx_id: str

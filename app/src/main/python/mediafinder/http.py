@@ -326,4 +326,19 @@ async def fetch_text(url: str, *, headers: dict[str, str] | None = None, timeout
     return response.status, response.text()
 
 
-__all__ = ["DEFAULT_UA", "HttpResponse", "fetch", "fetch_text"]
+def fetch_sync(
+    url: str,
+    *,
+    headers: dict[str, str] | None = None,
+    method: str = "GET",
+    timeout: float = 30.0,
+    max_bytes: int | None = None,
+    data: bytes | None = None,
+) -> HttpResponse:
+    """Synchronous fetch with the same fallback transports (curl /
+    Android bridge) as the async path.  Used by the player proxy,
+    which runs on handler threads."""
+    return _fetch_sync(url, headers or {}, method, timeout, max_bytes, data)
+
+
+__all__ = ["DEFAULT_UA", "HttpResponse", "fetch", "fetch_sync", "fetch_text"]
