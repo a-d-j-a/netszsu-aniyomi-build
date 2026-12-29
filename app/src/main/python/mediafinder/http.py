@@ -139,6 +139,17 @@ def _fetch_sync(
             return via_bridge
         if via_bridge is not None and result.status == 0 and via_bridge.status != 0:
             return via_bridge
+        try:
+            import sys as _sys
+
+            print(
+                f"[http-fallback] exhausted url={url[:90]} urllib={result.status} "
+                f"curl={via_curl.status if via_curl else None} "
+                f"bridge={via_bridge.status if via_bridge else None}",
+                file=_sys.stderr, flush=True,
+            )
+        except Exception:
+            pass
     return result
 
 
@@ -159,7 +170,13 @@ def _fetch_via_bridge(
         bridge = jclass(
             "eu.kanade.tachiyomi.source.anime.netszsu.NetszsuHttpBridge"
         )
-    except Exception:
+    except Exception as exc:
+        try:
+            import sys as _sys
+
+            print(f"[http-bridge] unavailable: {exc}", file=_sys.stderr, flush=True)
+        except Exception:
+            pass
         return None
     flat: list[str] = []
     for key, value in headers.items():
@@ -187,11 +204,20 @@ def _fetch_via_bridge(
     hdrs: dict[str, str] = {}
     for i in range(0, len(flat_resp) - 1, 2):
         hdrs[flat_resp[i].lower()] = flat_resp[i + 1]
+    try:
+        import sys as _sys
+
+        print(f"[http-bridge] {status} url={final_url[:90]} bytes={len(body)}", file=_sys.stderr, flush=True)
+    except Exception:
+        pass
     return HttpResponse(url=final_url, status=status, headers=hdrs, body=body)
 
 
 def _looks_blocked(resp: HttpResponse) -> bool:
-    if resp.status in (403, 429):
+    # status 0 = transport failure in the primary stack (e.g. embedded
+    # CPython outbound TLS/DNS broken): the fallback transports exist
+    # precisely for that, so they get their chance here too.
+    if resp.status in (0, 403, 429):
         return True
     head = (resp.body or b"")[:4096].lower()
     return (
